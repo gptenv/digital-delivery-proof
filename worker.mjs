@@ -21,7 +21,7 @@ app.get('/openapi.json',c=>c.json({openapi:'3.1.0',info:{title:'Digital Delivery
 app.get('/.well-known/x402',c=>c.json({version:1,resource:`https://digital-delivery-proof.defcronyke.workers.dev${route}`,accepts:[{scheme:'exact',network:'eip155:8453',asset:'USDC',amount:'250000',payTo:c.env.PAY_TO}]}));
 app.post('/v1/offer/inspect',async c=>{try{return c.json(await inspectOfferPage((await c.req.json()).pageUrl));}catch(e){return c.json({error:e.message},400);}});
 app.post('/v1/delivery/preview',async c=>{try{return c.json(await auditOfferPreview(await c.req.json()));}catch(e){return c.json({error:e.message},400);}});
-app.post(route,async(c,next)=>{if(c.req.header('payment-signature'))try{c.set('receipt',await makeReceipt(await auditDelivery(await c.req.json())));}catch(e){return c.json({error:e.message},400);}return paid(c,next);},c=>c.get('receipt')?c.json(c.get('receipt')):c.json({error:'Expected an x402 payment signature.'},400));
+app.post(route,(c,next)=>paid(c,next),async c=>{try{return c.json(await makeReceipt(await auditDelivery(await c.req.json())));}catch(e){return c.json({error:e.message},400);}});
 app.post('/v1/stripe-checkout',async c=>{try{return await createStripeCheckout(c.env,c.req.raw,await c.req.json());}catch(e){return c.json({error:e.message},400);}});
 app.get('/v1/stripe-receipt',async c=>{try{return c.json(await retrieveStripeReceipt(c.env,c.req.query('session_id')));}catch(e){return c.json({error:e.message},400);}});
 app.all('/mcp',async c=>{const server=createMcpServer(),transport=new WebStandardStreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});await server.connect(transport);return transport.handleRequest(c.req.raw);});

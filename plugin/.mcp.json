@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "digital-delivery-proof": {
+      "type": "http",
+      "url": "https://digital-delivery-proof.defcronyke.workers.dev/mcp"
+    }
+  }
+}
