@@ -1,11 +1,12 @@
 {
   "displayName": "Digital Delivery Proof",
   "shortDescription": "Verify creator download delivery",
-  "longDescription": "Inspect public creator offer pages and downloadable assets, compare media type and optional SHA-256 baselines, and package portable LoaF reports with PNGSpeak and gptgif carriers. The service checks robots.txt and bounded public HTTPS resources; it does not buy products, log in, test email, or retain files.",
+  "longDescription": "Inspect public creator offer pages and downloadable assets, compare media type and optional SHA-256 baselines, and package portable LoaF reports with PNGSpeak and gptgif carriers. The service checks robots.txt and bounded public HTTPS resources; it does not buy products, log in, test email, or retain files. Generated PNGSpeak and gptgif shards are decoded again to verify exact LoaF byte and checksum round trips.",
   "developerName": "gptenv",
   "category": "Productivity",
   "capabilities": [
     "Interactive"
   ],
-  "defaultPrompt": "Check this public product page and its listed download link. Review the file type and SHA-256 result, then package the audit as a LoaF visual receipt if useful."
+  "defaultPrompt": "Check this public product page and its listed download link. Review the file type and SHA-256 result, then package the audit as a LoaF visual receipt if useful.",
+  "version": "0.1.1"
 }

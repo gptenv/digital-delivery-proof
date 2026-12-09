@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "digital-delivery-proof",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Audit public digital offer links, verify file bytes and checksums, and package LoaF, PNGSpeak, and gptgif proof receipts.",
   "author": {
     "name": "gptenv"

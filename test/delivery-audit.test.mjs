@@ -17,3 +17,15 @@ test('delivery audit confirms link, file type and expected hash',async()=>{const
 test('reports missing link, wrong hash, wrong media type and robots denial',async()=>{const missing=await auditDelivery({pageUrl,expectedFiles:[{name:'missing.pdf',url:'https://cdn.example.org/missing.pdf'}]},{fetcher:fixture()});assert.match(missing.files[0].error,/not linked/);const wrong=await auditDelivery({pageUrl,expectedFiles:[{name:'guide.pdf',url:fileUrl,sha256:'0'.repeat(64)}]},{fetcher:fixture()});assert.equal(wrong.files[0].hashMatches,false);await assert.rejects(inspectOfferPage(pageUrl,{fetcher:fixture({deny:true})}),/robots.txt disallows/);});
 test('one-file preview checks one sample',async()=>{const p=await auditOfferPreview({pageUrl,expectedFiles:[{name:'guide.pdf',url:fileUrl}]},{fetcher:fixture()});assert.equal(p.expectedFileCount,1);assert.equal(p.files[0].ok,true);});
 test('MCP tool registry exposes the four media delivery tools',async()=>{const server=createMcpServer();assert.ok(server);assert.equal(typeof server.registerTool,'function');});
+
+test('packages LoaF receipts and verifies exact PNGSpeak and gptgif visual round trips',async()=>{
+  const {packageVisualReceipt}=await import('../visual-receipt.mjs');
+  const receipt=await packageVisualReceipt({schema:'test',message:'delivery proof'});
+  for(const format of ['pngspeak','gptgif']){
+    assert.equal(receipt.carriers[format].available,undefined);
+    assert.equal(receipt.carriers[format].verified,true);
+    assert.equal(receipt.carriers[format].bundleSha256,receipt.carriers[format].roundTripSha256);
+    assert.equal(receipt.carriers[format].archiveChecksumValid,true);
+    assert.equal(receipt.carriers[format].shards.length,1);
+  }
+});
