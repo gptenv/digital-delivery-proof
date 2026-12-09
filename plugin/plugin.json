@@ -1,0 +1,7 @@
+{
+  "name": "Digital Delivery Proof",
+  "description": "Audit public digital offer links, verify delivered file bytes and checksums, and package LoaF, PNGSpeak, and gptgif proof receipts.",
+  "version": "0.1.0",
+  "mcp": {"url": "https://digital-delivery-proof.defcronyke.workers.dev/mcp", "transport": "streamable-http"},
+  "skills": ["skills/digital-delivery-proof/SKILL.md"]
+}
